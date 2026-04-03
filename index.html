@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindSpark: Decode</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧠</text></svg>">
+</head>
+<body>
+
+    <!-- Background Elements -->
+    <div class="background">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="noise-overlay"></div>
+    </div>
+
+    <!-- App Container -->
+    <div class="app-container">
+        
+        <!-- =======================
+             INTRO SCREEN
+             ======================= -->
+        <section id="intro-screen" class="screen active">
+            <h2 class="subtitle fade-in-up">Discover Your Mind, Direct Your Energy</h2>
+            <h1 class="title fade-in-up delay-1">MindSpark<br><span class="highlight">Decode</span></h1>
+            <p class="description fade-in-up delay-2">
+                This is not a generic quiz. It is a psychological self-discovery experience. <br>
+                Be honest. Your answers reveal behavioral patterns that determine your cognitive profile.
+            </p>
+            <button id="start-btn" class="btn primary fade-in-up delay-3">Start Experience</button>
+        </section>
+
+        <!-- =======================
+             QUIZ SCREEN
+             ======================= -->
+        <section id="quiz-screen" class="screen hidden">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <div class="progress-text" id="progress-text">1 / 10</div>
+            </div>
+
+            <div class="question-container">
+                <h3 id="question-text" class="question-text">Question goes here</h3>
+            </div>
+
+            <div id="options-container" class="options-container">
+                <!-- Options populated by JS -->
+            </div>
+        </section>
+
+        <!-- =======================
+             LOADING SCREEN
+             ======================= -->
+        <section id="loading-screen" class="screen hidden">
+            <div class="loader-container">
+                <div class="spinner"></div>
+                <p class="loading-text">Analyzing behavioral patterns...</p>
+            </div>
+        </section>
+
+        <!-- =======================
+             RESULT SCREEN
+             ======================= -->
+        <section id="result-screen" class="screen hidden">
+            <div class="result-header fade-in-up">
+                <h4 class="result-subtitle">You are</h4>
+                <h2 id="result-title" class="result-title">The Analyst</h2>
+            </div>
+            
+            <div class="result-body fade-in-up delay-1">
+                <p id="result-description" class="result-description">
+                    Description goes here...
+                </p>
+            </div>
+
+            <div class="action-plan-container fade-in-up delay-2">
+                <h3 class="action-plan-title">Your Action Plan</h3>
+                
+                <div class="action-card do-card">
+                    <div class="card-header">
+                        <span class="icon">⚡</span>
+                        <h4>DO</h4>
+                    </div>
+                    <p id="action-do">Loading suggestion...</p>
+                </div>
+
+                <div class="action-card explore-card">
+                    <div class="card-header">
+                        <span class="icon">🔍</span>
+                        <h4>EXPLORE</h4>
+                    </div>
+                    <p id="action-explore">Loading suggestion...</p>
+                </div>
+
+                <div class="action-card think-card">
+                    <div class="card-header">
+                        <span class="icon">🧠</span>
+                        <h4>THINK</h4>
+                    </div>
+                    <p id="action-think">Loading suggestion...</p>
+                </div>
+            </div>
+
+            <div class="result-footer fade-in-up delay-3">
+                <button id="refresh-actions-btn" class="btn secondary">Generate New Suggestions</button>
+                <button class="ghost-btn" onclick="location.reload()">Restart Experience</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+</html>
